@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGRA - Sistem Informasi Gempa & Cuaca</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #10b981;
+      padding: 15px;
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      font-size: 22px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 15px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    #map {
+      height: 350px;
+      border-radius: 12px;
+    }
+    .quake-item {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    .notif {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>SIGRA - Sistem Informasi Gempa & Cuaca</header>  <div class="container"><div class="card">
+  <h2>Cuaca Hari Ini</h2>
+  <p id="weather-status">Mengambil data cuaca...</p>
+</div>
+
+<div class="card">
+  <h2>Gempa Terbaru (BMKG)</h2>
+  <div id="quake-list">Mengambil data gempa...</div>
+</div>
+
+<div class="card">
+  <h2>Peta Gempa</h2>
+  <div id="map"></div>
+</div>
+
+  </div>  <div class="notif" id="notifBox"></div>  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>  <script>
+    // ---------------------------- NOTIF ----------------------------
+    function showNotif(text) {
+      const box = document.getElementById('notifBox');
+      box.innerText = text;
+      box.style.display = 'block';
+      setTimeout(() => box.style.display = 'none', 4000);
+    }
+
+    // ---------------------------- WEATHER ----------------------------
+    const WEATHER_KEY = "YOUR_OPENWEATHERMAP_KEY"; // Ganti API key
+
+    function fetchWeather(lat, lon) {
+      fetch(https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&lang=id&appid=${WEATHER_KEY})
+        .then(r => r.json())
+        .then(data
